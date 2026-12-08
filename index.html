@@ -140,7 +140,7 @@
 
       <div class="rule">
         <strong>The standing rule</strong>
-        <p>Anything John deposits is a <b>proposal</b>, not an agreement. Nothing on this board is agreed, committed, scheduled, or shared onward until John himself marks it <b>Agreed</b>.</p>
+        <p>Anything either side deposits is a <b>proposal</b>, not an agreement. Nothing John deposits is agreed, committed, scheduled, or shared onward until John himself marks it <b>Agreed</b> — and nothing Wesley deposits counts as agreed until Wesley himself marks it <b>Agreed</b>.</p>
       </div>
 
       <!-- Locked / start view -->
@@ -2737,9 +2737,7 @@ var qrcode = function() {
           try { sessionStorage.setItem("marginalia_who", w); } catch(e){}
           $("whoJohn").classList.toggle("on", w === "john");
           $("whoWesley").classList.toggle("on", w === "wesley");
-          $("depAs").textContent = w === "john"
-            ? "Depositing as John — this will be stamped PROPOSAL."
-            : "Depositing as Wesley.";
+          $("depAs").textContent = "Depositing as " + sideName(w) + " — this will be stamped PROPOSAL.";
           renderItems();
           renderAvatars();
         }
@@ -2776,9 +2774,9 @@ var qrcode = function() {
           }
           box.innerHTML = items.map(function(it){
             var badges = "";
-            if (it.side === "john") {
-              if (it.decision === "agreed") badges += '<span class="badge b-agreed">AGREED BY JOHN</span>';
-              else if (it.decision === "declined") badges += '<span class="badge b-declined">DECLINED BY JOHN</span>';
+            if (it.side === "john" || it.proposal === true || it.decision) {
+              if (it.decision === "agreed") badges += '<span class="badge b-agreed">AGREED BY ' + esc(sideName(it.side).toUpperCase()) + '</span>';
+              else if (it.decision === "declined") badges += '<span class="badge b-declined">DECLINED BY ' + esc(sideName(it.side).toUpperCase()) + '</span>';
               else badges += '<span class="badge b-proposal">PROPOSAL</span>';
             }
             if (it.pickedUpBy) badges += '<span class="badge b-picked">PICKED UP BY ' + esc(sideName(it.pickedUpBy).toUpperCase()) + '</span>';
@@ -2795,7 +2793,7 @@ var qrcode = function() {
             if (who && it.side !== who && !it.pickedUpBy) {
               actions += '<button type="button" class="small" data-act="pickup" data-id="' + esc(it.id) + '">Pick up</button>';
             }
-            if (who === "john" && it.side === "john" && !it.decision) {
+            if (who && it.side === who && !it.decision && (it.side === "john" || it.proposal === true)) {
               actions += '<button type="button" class="small" data-act="agree" data-id="' + esc(it.id) + '">Mark agreed</button>';
               actions += '<button type="button" class="small" data-act="decline" data-id="' + esc(it.id) + '">Decline</button>';
             }
@@ -2991,6 +2989,7 @@ var qrcode = function() {
             var item = {
               id: genId(), kind: kind, title: title, body: body,
               side: who, at: new Date().toISOString(),
+              proposal: true,
               decision: null, pickedUpBy: null, pickedUpAt: null
             };
             if (file) { item.fileName = file.name; item.fileType = file.type; item.fileData = file.data; }
@@ -3027,8 +3026,8 @@ var qrcode = function() {
               var it = data.items[j];
               if (it.id !== id) continue;
               if (act === "pickup" && it.side !== who && !it.pickedUpBy) { it.pickedUpBy = who; it.pickedUpAt = new Date().toISOString(); }
-              if (act === "agree" && who === "john" && it.side === "john") it.decision = "agreed";
-              if (act === "decline" && who === "john" && it.side === "john") it.decision = "declined";
+              if (act === "agree" && who === it.side && (it.side === "john" || it.proposal === true)) it.decision = "agreed";
+              if (act === "decline" && who === it.side && (it.side === "john" || it.proposal === true)) it.decision = "declined";
               if (act === "remove" && it.side === who) data.items.splice(j, 1);
             }
           }).catch(function(err){
