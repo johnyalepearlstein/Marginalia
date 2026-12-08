@@ -164,21 +164,17 @@
         </div>
         <div class="panel">
           <h2>John — start the board (one time only)</h2>
-          <p>The board's store (kvdb.io) now asks for an email before it will save anything. Here is the whole thing, in order:</p>
+          <p>No email, no account, no sign-in. The board lives on Telegraph (telegra.ph), a free store that asks for nothing. Here is the whole thing, in order:</p>
           <ol class="steps">
-            <li><b>Type your own personal email</b> in the box below — the email you check on this phone — then tap <b>Start a new board</b>.</li>
-            <li><b>Check that email inbox.</b> kvdb sends one message with a sign-in link. Open it and <b>tap the link once</b>. There is nothing to fill in and no password — the tap is the whole sign-in.</li>
-            <li><b>Come back to this page</b> and tap <b>Finish starting the board</b> (it appears below once you have tapped Start).</li>
-            <li><b>Your board opens.</b> You will see the board address, a six-character pairing code, and a QR code. Keep that screen — it is your way back in.</li>
-            <li><b>That is when you can share it with Wesley:</b> send him the pairing link shown on the board, or let him scan the QR. He opens it and lands on this same board.</li>
+            <li><b>Tap “Start a new board”</b> below. The board is created on the spot — there is nothing to fill in and nothing to wait for.</li>
+            <li><b>Your board opens.</b> You will see the board address, a six-character pairing code, and a QR code. Keep that screen — the board address and code are your way back in.</li>
+            <li><b>Send Wesley his pairing link</b> (shown on the board), or let him scan the QR code.</li>
+            <li><b>Wesley opens the link</b> and lands on this same board. He taps “I'm Wesley” at the top, and he can set his side's avatar from his row in the pairing panel.</li>
+            <li><b>Deposit as usual.</b> Anything either side deposits shows up on both sides within seconds. Anything you deposit is stamped PROPOSAL until you mark it yourself.</li>
           </ol>
-          <label for="inEmail">Step 1 — your personal email</label>
-          <input type="email" id="inEmail" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com" />
           <div class="row">
             <button class="primary" id="btnCreate" type="button">Start a new board</button>
-            <button class="primary hidden" id="btnFinish" type="button">Finish starting the board</button>
           </div>
-          <p class="muted" id="finishHint" style="display:none;margin:10px 0 0">Waiting on step 2: tap the sign-in link in the email kvdb just sent you, then tap <b>Finish starting the board</b> above.</p>
           <div class="err" id="createErr"></div>
         </div>
       </section>
@@ -227,7 +223,7 @@
               <textarea id="fBody" placeholder="The whole thing, pasted or typed here"></textarea>
             </div>
             <div id="fileWrap" class="hidden">
-              <label for="fFile">File (up to about 500 KB)</label>
+              <label for="fFile">File (up to about 20 KB)</label>
               <input type="file" id="fFile" />
             </div>
             <div class="err" id="depErr"></div>
@@ -2547,7 +2543,7 @@ var qrcode = function() {
     <script>
       (function(){
         "use strict";
-        var STORE = "https://kvdb.io/";
+        var STORE = "https://api.telegra.ph/";
         var DEFAULT_JOHN_AVATAR = "data:image/jpeg;base64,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";
         var boardId = null, pairCode = null, who = null, board = null, pollTimer = null, lastJson = "";
 
@@ -2564,40 +2560,92 @@ var qrcode = function() {
         function genId(){
           return "it" + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36);
         }
-        function bucketUrl(key){ return STORE + boardId + "/" + key; }
-
+        // Board store: Telegraph (telegra.ph). The board JSON is carried as
+        // plain text inside one Telegraph page. boardId is "<page path>~<access token>":
+        // the path alone reads the page (getPage needs no token); the token is the
+        // write credential for editPage. All writes use form-encoded POSTs —
+        // simple requests, because the API sends Access-Control-Allow-Origin: *
+        // but does not answer CORS preflights.
+        function boardPath(){ return String(boardId || "").split("~")[0]; }
+        function boardToken(){
+          var p = String(boardId || "").split("~");
+          return p.length > 1 ? p.slice(1).join("~") : "";
+        }
+        function nodesFromText(text){
+          var nodes = [], i;
+          for (i = 0; i < text.length; i += 2000) {
+            nodes.push({ tag: "p", children: [text.slice(i, i + 2000)] });
+          }
+          if (!nodes.length) nodes.push({ tag: "p", children: [""] });
+          return nodes;
+        }
+        function textFromNodes(nodes){
+          var out = "";
+          (function walk(n){
+            if (typeof n === "string") { out += n; return; }
+            if (!n) return;
+            if (Array.isArray(n)) { n.forEach(walk); return; }
+            if (Array.isArray(n.children)) n.children.forEach(walk);
+          })(nodes);
+          return out;
+        }
+        function apiPost(method, params){
+          var body = new URLSearchParams();
+          Object.keys(params).forEach(function(k){ body.append(k, params[k]); });
+          return fetch(STORE + method, { method: "POST", body: body }).then(function(r){
+            return r.json().catch(function(){ return null; }).then(function(j){
+              if (!j || !j.ok) throw new Error("store: " + ((j && j.error) || ("http " + r.status)));
+              return j.result;
+            });
+          });
+        }
         function storeGet(){
-          return fetch(bucketUrl("board"), { cache: "no-store" }).then(function(r){
-            if (r.status === 404) return null;
-            if (!r.ok) throw new Error("store " + r.status);
-            return r.text();
-          }).then(function(t){
+          return fetch(STORE + "getPage/" + encodeURIComponent(boardPath()) + "?return_content=true", { cache: "no-store" }).then(function(r){
+            return r.json().catch(function(){ return null; });
+          }).then(function(j){
+            if (!j || !j.ok || !j.result) return null;
+            var t = textFromNodes(j.result.content || []);
             if (!t) return null;
             try { return JSON.parse(t); } catch(e){ return null; }
           });
         }
         function storePut(data){
-          return fetch(bucketUrl("board"), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-          }).then(function(r){
-            if (!r.ok) throw new Error("store " + r.status);
-            return r.text();
+          var text = JSON.stringify(data);
+          if (text.length > 60000) {
+            return Promise.reject(new Error("the board has grown past what the store can hold in one page — remove some items (especially files) and try again"));
+          }
+          return apiPost("editPage/" + encodeURIComponent(boardPath()), {
+            access_token: boardToken(),
+            title: data.title || "Marginalia Board",
+            author_name: "Marginalia",
+            content: JSON.stringify(nodesFromText(text)),
+            return_content: "true"
           });
         }
-        function createBucket(email){
-          return fetch(STORE, {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: "email=" + encodeURIComponent(email)
-          }).then(function(r){
-            if (!r.ok) throw new Error("store " + r.status);
-            return r.text();
-          }).then(function(t){
-            var id = (t || "").trim();
-            if (!id) throw new Error("empty bucket id");
-            return id;
+        function genTitleToken(){
+          var chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789", s = "";
+          var arr = new Uint32Array(24);
+          if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+          else for (var i=0;i<24;i++) arr[i] = Math.floor(Math.random()*4294967296);
+          for (var j=0;j<24;j++) s += chars[arr[j] % chars.length];
+          return s;
+        }
+        function createRemoteBoard(data){
+          // One anonymous Telegraph account per board — no email, no sign-up.
+          // The account token is created here and carried inside the board address.
+          return apiPost("createAccount", { short_name: "Marginalia", author_name: "Marginalia" }).then(function(acct){
+            if (!acct || !acct.access_token) throw new Error("store: no access token returned");
+            data.title = "Marginalia Board " + genTitleToken();
+            return apiPost("createPage", {
+              access_token: acct.access_token,
+              title: data.title,
+              author_name: "Marginalia",
+              content: JSON.stringify(nodesFromText(JSON.stringify(data))),
+              return_content: "true"
+            }).then(function(page){
+              if (!page || !page.path) throw new Error("store: no page path returned");
+              return page.path + "~" + acct.access_token;
+            });
           });
         }
 
@@ -2819,55 +2867,20 @@ var qrcode = function() {
         }
 
         // ---- Start view ----
-        var pendingBoard = null;
-        function finishCreate(){
-          if (!pendingBoard) return Promise.resolve();
-          boardId = pendingBoard.id; pairCode = pendingBoard.code;
-          var data = { v: 1, code: pairCode, createdAt: pendingBoard.createdAt, items: [], avatars: { john: DEFAULT_JOHN_AVATAR, wesley: null } };
-          return storePut(data).then(function(){
-            location.hash = "b=" + encodeURIComponent(boardId) + "&c=" + encodeURIComponent(pairCode) + "&r=john";
-            return enterBoard(boardId, pairCode, "john");
-          });
-        }
         $("btnCreate").addEventListener("click", function(){
           var btn = $("btnCreate");
           showErr($("createErr"), "");
-          var email = $("inEmail").value.trim();
-          if (!email || email.indexOf("@") < 1) {
-            showErr($("createErr"), "Type your email — the store requires one to start a board, and emails you a one-time sign-in link.");
-            return;
-          }
           btn.disabled = true; btn.textContent = "Creating board…";
-          createBucket(email).then(function(id){
-            pendingBoard = { id: id, code: genCode(), createdAt: new Date().toISOString(), email: email };
-            return finishCreate();
+          var code = genCode();
+          var data = { v: 1, code: code, createdAt: new Date().toISOString(), items: [], avatars: { john: DEFAULT_JOHN_AVATAR, wesley: null } };
+          createRemoteBoard(data).then(function(id){
+            boardId = id; pairCode = code;
+            location.hash = "b=" + encodeURIComponent(boardId) + "&c=" + encodeURIComponent(pairCode) + "&r=john";
+            return enterBoard(boardId, pairCode, "john");
           }).catch(function(err){
-            if (pendingBoard && /store 403/.test(err.message)) {
-              showErr($("createErr"), "Almost there — kvdb sent a sign-in link to " + pendingBoard.email + ". Open that email, tap the link once, then come back here and tap “Finish starting the board”.");
-              $("btnFinish").classList.remove("hidden");
-              $("finishHint").style.display = "block";
-            } else {
-              showErr($("createErr"), "Could not create the board on the shared store (" + err.message + "). Check the connection and try again.");
-            }
+            showErr($("createErr"), "Could not create the board on the shared store (" + err.message + "). Check the connection and try again.");
           }).then(function(){
             btn.disabled = false; btn.textContent = "Start a new board";
-          });
-        });
-
-        $("btnFinish").addEventListener("click", function(){
-          var btn = $("btnFinish");
-          showErr($("createErr"), "");
-          btn.disabled = true; btn.textContent = "Finishing…";
-          finishCreate().then(function(){
-            btn.classList.add("hidden");
-          }).catch(function(err){
-            if (/store 403/.test(err.message)) {
-              showErr($("createErr"), "The store still shows this email as unverified — click the sign-in link it emailed you, give it a few seconds, then tap Finish again.");
-            } else {
-              showErr($("createErr"), "Could not finish starting the board (" + err.message + "). Try again.");
-            }
-          }).then(function(){
-            btn.disabled = false; btn.textContent = "Finish starting the board";
           });
         });
 
@@ -2964,8 +2977,8 @@ var qrcode = function() {
           if (kind === "document") {
             var f = $("fFile").files && $("fFile").files[0];
             if (f) {
-              if (f.size > 500 * 1024) {
-                showErr($("depErr"), "That file is over about 500 KB — send it another way and deposit a note about it here.");
+              if (f.size > 20 * 1024) {
+                showErr($("depErr"), "That file is over about 20 KB — the board's store holds the whole board in one page, so send bigger files another way and deposit a note about them here.");
                 btn.disabled = false; btn.textContent = "Deposit on the board";
                 return;
               }
