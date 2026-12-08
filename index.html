@@ -113,7 +113,20 @@
       .b-agreed{ background:var(--green-bg); color:var(--green-ink); border-color:var(--green-line); }
       .b-declined{ background:var(--red-bg); color:var(--red-ink); border-color:var(--red-line); }
       .b-picked{ background:var(--blue-bg); color:var(--blue-ink); border-color:var(--blue-line); }
+      .b-thread{ background:var(--blue-bg); color:var(--blue-ink); border-color:var(--blue-line); }
       .actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+      .thread{ margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+      .thread-head{ font-size:13px; font-weight:700; letter-spacing:.03em; color:var(--ink-soft); margin:0 0 4px; }
+      .reply{ display:flex; gap:9px; padding:8px 0; }
+      .reply + .reply{ border-top:1px solid var(--line); }
+      .reply .avatar{ width:28px; height:28px; font-size:13px; margin-top:1px; }
+      .reply-main{ flex:1; min-width:0; }
+      .reply-meta{ font-size:13px; color:var(--ink-soft); margin:0; }
+      .reply-meta strong{ color:var(--ink); }
+      .reply-body{ margin:3px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
+      .reply-form{ margin-top:10px; }
+      .reply-form label{ margin-top:0; }
+      .reply-form textarea{ min-height:58px; }
       .empty{ text-align:center; color:var(--ink-soft); padding:26px 10px; font-size:15px; }
       .statusline{ font-size:13px; color:var(--ink-soft); margin:0 0 10px; min-height:18px; }
       .hidden{ display:none !important; }
@@ -2546,6 +2559,7 @@ var qrcode = function() {
         var STORE = "https://api.telegra.ph/";
         var DEFAULT_JOHN_AVATAR = "data:image/jpeg;base64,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";
         var boardId = null, pairCode = null, who = null, board = null, pollTimer = null, lastJson = "";
+        var replyDrafts = {};
 
         function $(id){ return document.getElementById(id); }
         function showErr(el, msg){ el.textContent = msg; el.style.display = msg ? "block" : "none"; }
@@ -2780,6 +2794,8 @@ var qrcode = function() {
               else badges += '<span class="badge b-proposal">PROPOSAL</span>';
             }
             if (it.pickedUpBy) badges += '<span class="badge b-picked">PICKED UP BY ' + esc(sideName(it.pickedUpBy).toUpperCase()) + '</span>';
+            var replies = Array.isArray(it.replies) ? it.replies : [];
+            if (replies.length) badges += '<span class="badge b-thread">' + replies.length + (replies.length === 1 ? ' REPLY' : ' REPLIES') + '</span>';
             var bodyHtml = "";
             if (it.kind === "link" && it.body) {
               bodyHtml = '<p class="body"><a href="' + esc(it.body) + '" target="_blank" rel="noopener">' + esc(it.body) + '</a></p>';
@@ -2800,12 +2816,30 @@ var qrcode = function() {
             if (who && it.side === who) {
               actions += '<button type="button" class="small" data-act="remove" data-id="' + esc(it.id) + '">Remove</button>';
             }
+            // Thread: every reply from either side, in the order posted, shown
+            // in full to anyone paired — nothing folded, truncated, or summarized.
+            // Replies carry no decision or proposal state of their own and get no
+            // agreement controls; the standing rule covers them as proposals
+            // from whichever side posted them, like everything else on the board.
+            var repliesHtml = replies.map(function(rp){
+              return '<div class="reply">' + avatarHtml(rp.side) +
+                '<div class="reply-main"><p class="reply-meta"><strong>' + esc(sideName(rp.side)) + '</strong> · ' + esc(fmtStamp(rp.at)) + '</p>' +
+                '<p class="reply-body">' + esc(rp.body || "") + '</p></div></div>';
+            }).join("");
+            var threadHtml = '<div class="thread">' +
+              '<p class="thread-head">' + (replies.length ? ('Replies · ' + replies.length) : 'Replies') + '</p>' +
+              (replies.length ? repliesHtml : '<p class="muted" style="margin:0">No replies yet — start the conversation under this item.</p>') +
+              (who ? '<div class="reply-form"><label for="reply-' + esc(it.id) + '">Reply as ' + esc(sideName(who)) + '</label>' +
+                '<textarea class="reply-input" id="reply-' + esc(it.id) + '" data-id="' + esc(it.id) + '" placeholder="Reply under this item">' + esc(replyDrafts[it.id] || "") + '</textarea>' +
+                '<div class="row"><button type="button" class="small" data-act="reply" data-id="' + esc(it.id) + '">Post reply</button></div></div>' : '') +
+              '</div>';
             return '<article class="item">' +
               '<div class="item-head"><div class="head-left">' + avatarHtml(it.side) + '<div><h3>' + esc(it.title || "(untitled)") + '</h3>' +
               '<p class="stamp">From ' + esc(sideName(it.side)) + ' · ' + esc(fmtStamp(it.at)) + '</p></div></div><span class="kind">' + esc(it.kind) + '</span></div>' +
               bodyHtml +
               (badges ? '<div class="badges">' + badges + '</div>' : '') +
               (actions ? '<div class="actions">' + actions + '</div>' : '') +
+              threadHtml +
               '</article>';
           }).join("");
         }
@@ -2990,7 +3024,8 @@ var qrcode = function() {
               id: genId(), kind: kind, title: title, body: body,
               side: who, at: new Date().toISOString(),
               proposal: true,
-              decision: null, pickedUpBy: null, pickedUpAt: null
+              decision: null, pickedUpBy: null, pickedUpAt: null,
+              replies: []
             };
             if (file) { item.fileName = file.name; item.fileType = file.type; item.fileData = file.data; }
             return mutate(function(data){
@@ -3020,6 +3055,32 @@ var qrcode = function() {
             document.body.appendChild(a); a.click(); a.remove();
             return;
           }
+          if (act === "reply") {
+            if (!who) { $("statusLine").textContent = "Say who you are first — tap I'm John or I'm Wesley above."; return; }
+            var ta = null, tas = document.querySelectorAll("textarea.reply-input"), ti;
+            for (ti = 0; ti < tas.length; ti++) if (tas[ti].getAttribute("data-id") === id) ta = tas[ti];
+            var text = ta ? ta.value.trim() : "";
+            if (!text) { $("statusLine").textContent = "Write a reply first."; if (ta) ta.focus(); return; }
+            btn.disabled = true;
+            var reply = { id: genId(), side: who, body: text, at: new Date().toISOString() };
+            mutate(function(data){
+              for (var j = 0; j < (data.items || []).length; j++) {
+                var it = data.items[j];
+                if (it.id !== id) continue;
+                // Older items (pre-replies boards, unstamped items) may have no
+                // replies field at all — start their thread on first reply.
+                if (!Array.isArray(it.replies)) it.replies = [];
+                it.replies.push(reply);
+              }
+            }).then(function(){
+              delete replyDrafts[id];
+              renderItems();
+            }).catch(function(err){
+              $("statusLine").textContent = "That reply did not save: " + err.message;
+              btn.disabled = false;
+            });
+            return;
+          }
           btn.disabled = true;
           mutate(function(data){
             for (var j = 0; j < (data.items || []).length; j++) {
@@ -3034,6 +3095,14 @@ var qrcode = function() {
             $("statusLine").textContent = "That change did not save: " + err.message;
             btn.disabled = false;
           });
+        });
+
+        // Keep an in-progress reply across poll re-renders of the item list.
+        $("items").addEventListener("input", function(ev){
+          var t = ev.target;
+          if (t && t.classList && t.classList.contains("reply-input")) {
+            replyDrafts[t.getAttribute("data-id")] = t.value;
+          }
         });
 
         // ---- Boot from pairing link ----
